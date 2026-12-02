@@ -1,0 +1,6 @@
+name: local
+variables:
+  - name: baseUrl
+    value: http://localhost:3000
+  - name: contentId
+    value: 6b0f6d3f9501b23a8e4e3a11

@@ -1,0 +1,36 @@
+info:
+  name: 09 Publicar contenido
+  type: http
+  seq: 9
+
+http:
+  method: PATCH
+  url: "{{baseUrl}}/api/dev/content/{{contentId}}"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "active": true
+      }
+  auth: inherit
+
+runtime:
+  variables:
+    - name: contentId
+      value: 6b0f6cdf9501b23a8e4e3a0c
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
+
+docs: |-
+  Envía: PATCH /api/dev/content/{{contentId}} con { "active": true }.
+  Debe responder: 200 con success true y data.active true.
+  Ejecútala después de 05 Crear servicio (borrador), que guarda el _id en contentId.
+  doc.save() vuelve a validar el documento completo.
